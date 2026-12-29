@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2550;
+  --color-muted: #5a6585;
+  --color-line: #e0e4ef;
+  --color-ground: #f6f7fb;
+  --color-action: #243066;
+  --color-action-dark: #1b2550;
+  --color-action-soft: #e6eaf5;
+  --color-brand: #d02c32;
+  --color-brand-dark: #ad1f25;
+  --color-notice: #fdf5cf;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+  --color-good: #17694a;
+  --color-good-soft: #e2f3ea;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-stamp: var(--font-zilla), Georgia, serif;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); }
+  button, [role="button"], summary, select { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-action) 45%, transparent); outline-offset: 2px; }
+  ::placeholder { color: #8a92b0; opacity: 1; }
+}
+
+@layer components {
+  .field {
+    @apply block w-full min-h-12 rounded-lg border border-[#b9c1da] bg-white px-3.5 py-2.5 text-base text-ink transition-colors hover:border-muted focus:border-action focus:outline-none focus:ring-3 focus:ring-action/20;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-[0.9375rem] font-semibold transition-colors disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-action text-white hover:bg-action-dark; }
+  .btn-brand { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-quiet { @apply border border-line bg-white text-ink hover:border-muted; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .choice {
+    @apply flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-[#b9c1da] bg-white px-3 text-base font-medium transition-colors hover:border-muted has-checked:border-action has-checked:bg-action-soft has-checked:text-action-dark has-focus-visible:ring-3 has-focus-visible:ring-action/30;
+  }
+
+  /* The referral slip: a torn-off sheet with the red copy sheet behind it. */
+  .slip { position: relative; }
+  .slip::before {
+    content: ""; position: absolute; inset: 0; border-radius: 6px; background: var(--color-brand);
+    transform: translate(8px, 8px);
+  }
+  .slip-sheet { position: relative; background: #fff; border: 1px solid var(--color-line); border-radius: 6px; }
+  .slip-tear {
+    height: 10px;
+    background: radial-gradient(circle at center, var(--color-line) 2px, transparent 2.5px) 0 0 / 12px 10px repeat-x;
+  }
+}
+
+dialog::backdrop { background: rgb(27 37 80 / 0.45); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip-in { animation: slip-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .slip-in::before { animation: carbon-in 420ms 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes slip-in { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes carbon-in { from { transform: none; } }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .slip::before { display: none; }
+  .slip-sheet { border: 0; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
